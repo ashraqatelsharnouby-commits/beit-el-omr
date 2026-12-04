@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيت العمر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#a2606b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بيت العمر">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--cream:#fcf7f3;--card:#fff;--rose:#a2606b;--rose-d:#7a3f4b;--gold:#c4a05a;--gold-d:#8a6a2e;--ink:#4a2f2a;--mute:#a58f86;--line:#f0e4dc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;padding-bottom:110px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+header{padding:30px 0 18px;border-bottom:1px solid var(--gold);margin-bottom:22px;border-image:linear-gradient(to left,var(--gold),transparent) 1}
+.eyebrow{color:var(--gold-d);font-size:14px;font-weight:600}
+h1{margin:2px 0 6px;font-size:34px;color:var(--rose-d)}
+.sub{margin:0;color:#8a6f66;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 4px 18px rgba(162,96,107,.06);margin-bottom:18px;overflow:hidden}
+.lv{padding:16px 16px 18px}.lv small{display:block;color:var(--mute);font-size:13px;margin-bottom:10px}
+.pills{display:flex;gap:8px}
+.pill{flex:1;min-width:0;line-height:1.3;border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:20px;padding:11px 4px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pill.on{background:var(--rose);color:#fff;border-color:var(--rose);box-shadow:0 5px 12px rgba(162,96,107,.35)}
+.tools{display:flex;gap:8px;margin-bottom:18px}
+.search{flex:1;min-width:0;width:100%;border:1px solid var(--line);background:#fff;border-radius:18px;padding:11px 16px;font:inherit;font-size:15px;color:var(--ink);outline:none}
+.search:focus{border-color:var(--gold)}
+.btn{white-space:nowrap;flex:none;border:1px solid var(--gold);background:#fff;color:var(--gold-d);border-radius:18px;padding:0 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.sec-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.sec-h h2{margin:0;font-size:18px;color:var(--rose-d)}
+.sec-h h2:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-start:0;margin-inline-end:10px}
+.cnt{color:var(--mute);font-size:13px}
+.item{border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.row{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer}
+.cb{width:34px;height:34px;flex:none;border:2px solid #e6d3c8;border-radius:10px;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.cb.on{background:#b0707b;border-color:#b0707b}
+.cb svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3;display:none}.cb.on svg{display:block}
+.nm{flex:1;min-width:0;font-weight:700;font-size:16px}
+.nm small{display:block;font-weight:400;font-size:12px;color:var(--gold-d)}
+.pr{direction:ltr;unicode-bidi:isolate;color:var(--gold-d);font-size:15px;white-space:nowrap}
+.chev{width:30px;height:30px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;transition:.2s}
+.item.open .chev{transform:rotate(180deg)}
+.more{display:none;padding:0 18px 16px 18px;background:#fffaf6}
+.item.open .more{display:block}
+.more ol{margin:8px 0;padding-inline-start:22px;font-size:14px}
+.more .best{color:var(--rose-d);font-size:14px;font-weight:700}
+.skip{margin-top:8px;background:#f8efe0;border-radius:12px;padding:8px 12px;font-size:13.5px;color:#6d5320}
+.empty{text-align:center;color:var(--mute);padding:30px}
+.note{color:var(--mute);font-size:12.5px;text-align:center;margin:6px 0 20px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.04);padding:12px 22px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar .in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.bar small{color:var(--mute);font-size:13px;display:block}
+.tot bdi,.tot{font-size:30px;font-weight:800;color:var(--rose-d);white-space:nowrap}.tot span{font-size:15px;font-weight:600;margin-inline-start:6px}
+.bar .c{color:var(--rose);font-size:15px;text-align:left}
+.ov{position:fixed;inset:0;background:rgba(60,35,30,.4);display:none;z-index:10}
+.ov.show{display:block}
+.sheet{position:absolute;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;background:var(--cream);border-radius:28px 28px 0 0;padding:10px 22px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.grab{width:44px;height:5px;border-radius:3px;background:#e2d2c8;margin:0 auto 14px}
+.sheet h3{margin:0;font-size:24px;color:var(--rose-d)}
+.sheet .p{color:var(--gold-d);font-size:20px;font-weight:700;margin:2px 0 2px}
+.sheet .tag{font-size:12.5px;color:var(--mute)}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:14px}
+.box h4{margin:0 0 6px;font-size:14px;color:var(--gold-d)}
+.box ol{margin:0;padding-inline-start:22px;font-size:15px}.box ol li{margin:3px 0}
+.box p{margin:0;font-size:15px}
+.box.skipb{background:#f8efe0;border-color:#efdcb8}
+.acts{display:flex;gap:10px;margin-top:18px}
+.acts button{flex:1;padding:13px;border-radius:18px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:1px solid var(--rose)}
+.main{background:var(--rose);color:#fff}.sec{background:#fff;color:var(--rose-d)}
+.w{display:inline-block;border-radius:8px;padding:0 7px;font-size:11.5px;font-weight:600;background:#f1e6e8;color:var(--rose-d)}.wG{background:#e6eef0;color:#38606b}.wA{background:#f4ecd9;color:#7a5d1e}.cf{color:#b0603a}.np{font-size:12px;color:var(--mute)}
+.ex{display:flex;align-items:center;gap:10px;margin:-4px 2px 18px;font-size:14px;color:var(--ink);cursor:pointer;user-select:none}.ex i{width:42px;height:24px;border-radius:12px;background:#e6d3c8;position:relative;flex:none;transition:.2s}.ex i:after{content:'';position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.ex.on i{background:var(--rose)}.ex.on i:after{right:21px}
+.seg{display:flex;gap:6px}.seg button{flex:1;border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:9px 2px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}.seg button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.mt{margin-top:8px!important;font-size:13px!important;color:#7d655c}.warn{color:#a4502a!important}
+.srcs{list-style:none;margin:0;padding:0}.srcs li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}.srcs a{color:var(--rose-d);font-weight:700;text-decoration:underline}.sr{color:var(--gold-d)}
+.bestb{background:#fbeff0;border-color:#efd2d6}.bestb p{font-weight:700;color:var(--rose-d)}
+.rk{list-style:none;padding:0!important;counter-reset:r}.rk li{counter-increment:r;display:flex;align-items:center;gap:10px;padding:5px 0}.rk li:before{content:counter(r);width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;flex:none}.rk li:first-child:before{background:var(--rose)}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#4a2f2a;color:#fff;padding:9px 18px;border-radius:20px;font-size:14px;display:none;z-index:20}
+</style></head><body>
+<div class="wrap">
+<header><div class="eyebrow">حاسبة الجهاز</div><h1 id="appname">بيت العمر</h1><p class="sub">علّمي على اللي محتاجاه، والإجمالي التقديري يتحسب لوحده.</p></header>
+<div class="card lv"><small>المستوى</small><div class="pills" id="pills"></div></div>
+<div class="tools"><input class="search" id="q" type="search" placeholder="ابحثي عن بند أو نوع…" autocomplete="off"><button class="btn" id="share">مشاركة القايمة</button></div>
+<div class="ex" id="ex"><i></i><span>استثني اللي بيجيبه العريس من الإجمالي</span></div>
+<div id="list"></div>
+<p class="note">تم فحص الأسعار يوم 4 ديسمبر 2026 من متاجر مصرية (رنين، جوميا، كارفور، بي تك، أمازون مصر، 2B، نون وغيرها). الرنج تقديري، والسعر بيتغير، ومصدر كل بند في تفاصيله. البنود المعلّمة "سعر يحتاج مراجعة" مصدرها ضعيف.</p>
+</div>
+<div class="bar"><div class="in"><div><small id="tl">الإجمالي التقديري</small><div class="tot" id="tot"></div></div><div class="c" id="cnt"></div></div></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+// name|min|max|level(1 أساسي,2 زوائد,3 رفاهيات)|أفضل نوع|ينفع تستغني عنها بـ|الأنواع مرتبة من الأفضل
+var SECS=[
+["أجهزة",[
+"بوتاجاز 5 شعلة|7000|18000|1|الأفضل بوتاجاز ستانلس بفرن بضمان وكاتم وشعلة بأمان (فلتر غاز).||بوتاجاز ستانلس ستيل بأمان كامل;بوتاجاز مينا بأمان;بوتاجاز عادي بدون أمان",
+"غسالة أوتوماتيك 7 كيلو|13000|20000|1|الأفضل غسالة تحميل أمامي بمحرك إنفرتر، أهدى وأوفر في الكهرباء.||تحميل أمامي إنفرتر;تحميل أمامي عادي;تحميل علوي",
+"ثلاجة 14 قدم|14500|25000|1|الأفضل نوفروست إنفرتر، مفيهاش تلج متراكم واستهلاكها قليل.||نوفروست إنفرتر;نوفروست عادي;ديفروست (تحتاج تفريز يدوي)",
+"سخان غاز 10 لتر|6000|9000|1|الأفضل سخان بأمان وشعلة دائمة، ومناسب للغاز الطبيعي.|سخان كهرباء لو مفيش غاز طبيعي|غاز بأمان وفلتر;كهرباء 50 لتر;غاز عادي",
+"مكواة بخار|900|3500|1|الأفضل مكواة بخار بقاعدة سيراميك وخزان كبير.||بخار قاعدة سيراميك;بخار قاعدة عادية;مكواة جافة",
+"كاتيل كهربائي|600|2000|1|الأفضل ستانلس بفصل أوتوماتيك عند الغليان.||ستانلس فصل أوتوماتيك;بلاستيك جودة محترمة;كاتيل غاز",
+"ميكروويف|6000|14000|2|الأفضل ميكروويف مع شوّاية بحجم 25 لتر.|الفرن البوتاجاز لو بتسخني بس قليل|ميكروويف + شواية 25 لتر;ميكروويف عادي 20 لتر;ميكروويف ديجيتال صغير",
+"تليفزيون 43 بوصة سمارت|10000|15000|2|الأفضل شاشة 43 بوصة سمارت بنظام أندرويد أو جوجل.||سمارت 4K;سمارت Full HD;شاشة عادية",
+"مكنسة كهربائية|2500|8000|2|الأفضل مكنسة بفلتر HEPA وقوة 2000 واط تقريبًا.|المقشة والمسّاحة لو الشقة صغيرة|مكنسة بفلتر HEPA;مكنسة بكيس;مكنسة شحن لاسلكية",
+"شفاط مطبخ|2000|6000|2|الأفضل شفاط بمحرك قوي وفلتر ألومنيوم يتغسل.|نافذة المطبخ ومروحة شفط لو مفيش مدخنة|شفاط مدمج بفلتر قابل للغسيل;شفاط حائط عادي;مروحة شفط",
+"خلاط وكبّة|1500|6000|2|الأفضل خلاط بقوة 600 واط فأكثر ومعاه كبة وطاحونة.|مفرمة ومبشرة منفصلة|خلاط متعدد الأجزاء 600 واط+;خلاط بسيط;خلاط يدوي",
+"مروحة وتكييف|1500|22000|3|للغرفة الرئيسية التكييف الإنفرتر أوفر على المدى البعيد.|مروحة عمود أو سقف|تكييف إنفرتر 1.5 حصان;تكييف عادي;مروحة عمود"
+]],
+["أدوات الطبخ",[
+"طقم حلل ستانلس|3500|12000|1|الأفضل طقم ستانلس 18/10 بقاع ثلاثي سميك.||ستانلس 18/10 قاع ثلاثي;ستانلس عادي;ألومنيوم سميك",
+"طقم حلل جرانيت|1800|6000|1|الأفضل جرانيت أصلي بطبقة سميكة ومقابض عازلة.||جرانيت جودة عالية;جرانيت متوسط;تيفال عادي",
+"طاسات وأواني قلي|600|3000|1|الأفضل طاسة جرانيت أو حديد مصبوب بحجمين.||جرانيت;حديد مصبوب;تيفال",
+"طقم سكاكين|300|2500|1|الأفضل 3 سكاكين جيدة أحسن من طقم كبير رخيص.||ستانلس ألماني الصنع;سكاكين مصرية جودة;طقم عادي",
+"حلة ضغط|900|3500|1|الأفضل حلة ضغط ستانلس 6 أو 8 لتر بصمامات أمان.||ستانلس 6-8 لتر;ألومنيوم;كهربائية متعددة الاستخدام",
+"قلاية هوائية|2000|6000|2|الأفضل قلاية بسعة 4 إلى 5 لتر بدرج واحد.|الفرن والطاسة|قلاية 5 لتر ديجيتال;قلاية 4 لتر;قلاية بدرجين",
+"مبشرة|50|600|2|الأفضل مبشرة ستانلس بأربع أوجه.|الكبة أو السكينة|ستانلس 4 أوجه;بلاستيك سميك;مبشرة كهربائية",
+"مفرمة ثوم|100|600|3|بس لو بتستخدميه كتير.|الكبة|مفرمة يد ستانلس;مفرمة دوّارة;مفرمة كهربائية",
+"مخرطة|150|1200|3|مش ضرورية، أهم حاجة سكين شغّال.|الكبة|مخرطة ستانلس;مخرطة بلاستيك",
+"فرن كهربائي صغير|2000|7000|3|الأفضل فرن 30 لتر بمروحة هواء.|الفرن البوتاجاز أو القلاية الهوائية|فرن بمروحة 30 لتر;فرن عادي 20 لتر"
+]],
+["أدوات السفرة",[
+"طقم صيني (سفرة)|1500|8000|1|الأفضل بورسلين أو أوبال أصلي مش بيتكسر بسهولة.||بورسلين;أوبال;ميلامين للاستخدام اليومي",
+"طقم أكواب|300|2000|1|الأفضل زجاج سميك متحمل.||زجاج مقوّى;زجاج عادي",
+"طقم معالق وشوك|500|4000|1|الأفضل ستانلس 18/10 يتحمل الاستخدام اليومي.||ستانلس 18/10;ستانلس 18/0;مطلي",
+"طقم فناجين وأكواب شاي|400|3000|1|الأفضل بورسلين بصحون وصواني.||بورسلين;زجاج;خزف",
+"أطباق تقديم وبيركس|500|3000|2|الأفضل طقم بيركس أو زجاج بغطاء.||بيركس بغطاء;أوبال;ميلامين",
+"ترمس شاي وقهوة|300|1500|2|الأفضل ترمس ستانلس يحافظ على الحرارة 12 ساعة.||ستانلس;زجاج داخلي",
+"طقم ضيافة|1500|8000|2|الأفضل طقم نصف رسمي بدل طقم كامل.|أطباق وفناجين السفرة العادية|بورسلين مذهّب خفيف;أوبال;زجاج",
+"صينية تقديم|150|1500|3|مش ضرورية في البداية.|الأطباق العادية|ستانلس;خشب;ميلامين",
+"قهوة وماكينة|1200|9000|3|الأفضل ماكينة كبسولات لو بتشربي كتير.|كنكة وبن مطحون|ماكينة اسبريسو;ماكينة كبسولات;كنكة نحاس"
+]],
+["تنظيف وغسيل وحمام",[
+"سبت غسيل وفرز|150|800|1|الأفضل سبتين بأقسام للفرز.||بلاستيك سميك;قماش;سلة بعجل",
+"ستاند نشر غسيل|250|1200|1|الأفضل ستاند ستانلس ثابت بأجنحة.|حبال النشر على البلكونة|ستانلس;ألومنيوم;حديد مطلي",
+"طقم دلو ومساحة|150|900|1|الأفضل مساحة مايكروفايبر بعصارة.||مايكروفايبر بعصارة;عادية",
+"سلة مهملات|100|700|1|الأفضل سلة بغطاء وبدالة.||بدالة ستانلس;بلاستيك بغطاء",
+"طقم حمام (ستارة ومناشف)|600|3500|1|الأفضل مناشف قطن 100% وستارة بوليستر.||قطن 100%;قطن مخلوط",
+"مرتبة سفر ومنظم|200|2500|2|الأفضل صناديق تنظيم بغطاء.||صناديق بغطاء;أرفف;سلال",
+"غسالة أطباق|9000|20000|2|مش ضرورية لأسرة صغيرة.|غسيل يدوي وتجفيف|12 مقعد;8 مقاعد;مدمجة",
+"مجفف ملابس|9000|18000|3|الأفضل لو مفيش بلكونة مشمسة.|ستاند نشر|مجفف مكثف;مجفف عادي"
+]],
+["مفروشات",[
+"مراتب سرير|4000|18000|1|الأفضل مرتبة طبية بسوست مستقلة.||سوست مستقلة;سوست عادية;إسفنج كثيف",
+"طقم ملايات|600|4000|1|الأفضل قطن 100% بعدد خيوط 300 أو أكثر.||قطن مصري 100%;قطن مخلوط;بوليستر",
+"أطقم مفروشات سرير|1500|9000|1|الأفضل طقمين على الأقل للتبديل.||قطن;ساتان;بوليستر",
+"وسائد (مخدات)|200|1500|1|الأفضل مخدات ألياف سيليكون قابلة للغسيل.||سيليكون ألياف;ميموري فوم;قطن",
+"لحاف وبطانية|500|4000|1|الأفضل لحاف مخدّة بألياف خفيفة وبطانية صوف.||لحاف ألياف;بطانية صوف;بطانية مخمل",
+"ستائر|800|8000|2|الأفضل ستارة تعتيم للنوم مع شيفون خفيف.|ستارة بسيطة وتفصيل بعدين|تعتيم + شيفون;بلاك آوت;قماش عادي",
+"سجادة|800|7000|2|الأفضل سجادة بوبرة قصيرة سهلة التنظيف.|الموكيت أو التنظيف المنتظم|وبرة قصيرة;وبرة متوسطة;كليم",
+"مفرش سفرة|150|1200|3|الأفضل مفرش مقاوم للبقع.|قماش أو بلاستيك بسيط|مقاوم للبقع;قطن;بلاستيك",
+"ديكورات وإكسسوار|500|6000|3|أضيفي تدريجيًا بعد ما تسكني.|أي حاجة بعد السكن|براويز;نباتات صناعية;مرايا",
+"نجف|500|3500|1|الأفضل نجفة LED سقف مودرن بإضاءة قابلة للتغيير بين أبيض ودافئ، وفرها أحسن من الكريستال.|سبوت لايت أو لمبات LED بسيطة في الأول|نجفة LED سقف مودرن;نجفة معدن بعدة لمبات;نجف كريستال كلاسيك",
+"أباجورات|150|1500|2|الأفضل أباجورة بشابوه قماش ولمبة دافئة للنوم.|لمبة سرير عادية أو إضاءة السقف|أباجورة قماش مودرن;أباجورة بلمس وشحن USB;أباجورة كريستال"
+]]];
+var APP_NAME="بيت العمر"; // غيّري الاسم هنا (وفي manifest.webmanifest: name و short_name)
+document.title=APP_NAME;document.getElementById("appname").textContent=APP_NAME;(function(m){if(m)m.content=APP_NAME})(document.querySelector('meta[name="apple-mobile-web-app-title"]'));
+var LV=["أساسي","أساسي + زوائد","أساسي + رفاهيات"];
+var WL={B:"العروسة",G:"العريس",A:"حسب الاتفاق"};
+var WHO0=[];(function(){var G=[45,46],A=[1,2,3,4,8,10,12,38,39,40,49];for(var i=1;i<=50;i++)WHO0.push(G.indexOf(i)>-1?"G":A.indexOf(i)>-1?"A":"B")})();
+var PR={"1": {"lo": 8000, "hi": 18000, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-5-burner-cooker/", 6800, 21999], ["Raneen", "https://www.raneen.com/ar/appliances/large-appliances/cookers", 5599, 19999], ["rofael.eg", "https://rofael.eg/product/%d9%8a%d9%88%d9%86%d9%8a%d9%88%d9%86-%d8%a7%d9%8a%d8%b1-%d8%a8%d9%88%d8%aa%d8%ac%d8%a7%d8%b2-5-%d8%b4%d8%b9%d9%84%d8%a9-%d8%ba%d8%a7%d8%b28060-%d8%b3%d9%85-%d8%a8%d9%85%d8%b1%d9%88%d8%ad%d9%87-%d8%b3/", 10780, 11540]]}, "2": {"lo": 14500, "hi": 21000, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/el1138300slv", 19449, 19699], ["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4100701", 19499, 22713], ["Kobonatak", "https://kobonatak.com/home/washing-machines/7kg-front-load-egypt/", 14799, 20629]]}, "3": {"lo": 19000, "hi": 27000, "conf": "weak", "src": [["Raneen", "https://www.raneen.com/ar/el1136849slv", 23949, 29149], ["gehaztech.com", "https://gehaztech.com/%d9%85%d9%85%d9%8a%d8%b2%d8%a7%d8%aa-%d9%88%d8%b9%d9%8a%d9%88%d8%a8-%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa-%d9%81%d8%b1%d9%8a%d8%b4-14-%d9%82%d8%af%d9%85-%d9%86%d9%88%d9%81%d8%b1%d9%88%d8%b3%d8%aa/", 18499, 26999], ["abdelazizstreet.co", "https://abdelazizstreet.co/products/3261/fresh-refrigerator-no-frost-14-feet-silver-fnt-br400bs", 26910, 26910]]}, "4": {"lo": 4400, "hi": 7200, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/appliances/large-appliances/water-heaters/gas-water-heater", 5900, 9000], ["Noon Egypt", "https://www.noon.com/egypt-en/ariston-water-heater-10-liter-natural-gas-speed-evo-10-ng-speed-evo-10-ng-white/N70217514V/p/", 5714, 5714], ["Kobonatak", "https://kobonatak.com/home/water-heaters/gas-egypt/", 3999, 8499]]}, "5": {"lo": 1150, "hi": 3000, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-non-stick-steam-iron/", 1399, 3219], ["Raneen", "https://www.raneen.com/ar/appliances/small-appliances/irons", 828, 3395], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-philips-steam-iron-standing/", 2999, 2999]]}, "6": {"lo": 390, "hi": 1000, "conf": "weak", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/general-wepo-electric-kettle-1.5-liters-134044016.html", 350, 350], ["elwatannews.com", "https://www.elwatannews.com/news/details/8262859", 425, 1446], ["o-deal.com", "https://o-deal.com/product-category/%D8%A3%D8%AC%D9%87%D8%B2%D8%A9-%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9-%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9/%D8%BA%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87/", 399, 1000]]}, "7": {"lo": 5500, "hi": 9100, "conf": "ok", "src": [["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4040600", 5105, 9630], ["2B", "https://2b.com.eg/ar/sharp-microwave-25-liter-900w-grill-8-menus-silver-r250mgrsl2.html", 3660, 8939], ["Amazon.eg", "https://www.amazon.eg/-/en/Sharp-Microwave-Oven-Grill-R-75MT/dp/B091JDR9PB", 9081, 9081]]}, "8": {"lo": 10000, "hi": 15500, "conf": "ok", "src": [["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4080400", 9999, 17999], ["Raneen", "https://www.raneen.com/ar/el1126197blk-2", 12550, 12675], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-smart-tvs/", 10400, 12999]]}, "9": {"lo": 4200, "hi": 7900, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/appliances/small-appliances/vacuum-cleaners", 3909, 9195], ["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4040800", 3899, 11989], ["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4040811", 3899, 11989]]}, "10": {"lo": 1250, "hi": 4500, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-kitchen-hoods/", 2500, 5700], ["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4040110", 1190, 1290], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-kitchen-exhaust-fan/", 1254, 3806]]}, "11": {"lo": 850, "hi": 2800, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/appliances/kitchen-appliances/mixers-blenders", 860, 3500], ["Raneen", "https://www.raneen.com/ar/appliances/kitchen-appliances/mixers-blenders/choppers/mienta", 799, 3999], ["2B", "https://2b.com.eg/ar/home-appliances/kitchen-appliances/blender.html", 709, 999]]}, "12": {"lo": 24500, "hi": 34000, "conf": "weak", "src": [["B.TECH", "https://blog.btech.com/ar/%d8%b9%d8%b1%d9%88%d8%b6-%d8%b1%d9%85%d8%b6%d8%a7%d9%86/", 20915, 27281], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-air-conditioner-1-5/", 20000, 35000], ["elwatannews.com", "https://www.elwatannews.com/news/details/8261980", 25500, 35000]]}, "13": {"lo": 5900, "hi": 11000, "conf": "weak", "src": [["Raneen", "https://www.raneen.com/ar/ho1125774slv", 4399, 6875], ["Raneen", "https://www.raneen.com/ar/ho1148102slv", 6999, 8765], ["Raneen", "https://www.raneen.com/ar/ho1148105slv", 5999, 7740]]}, "14": {"lo": 4300, "hi": 8000, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/ho1148626blu", 6499, 8380], ["El Ghazawy", "https://elghazawy.com/ar/product/242272/tkm-hll-alandls-jranyt-12-ktaa", 3149, 3149], ["elwatannews.com", "https://www.elwatannews.com/news/details/8282325", 3200, 8500]]}, "15": {"lo": 370, "hi": 650, "conf": "weak", "src": [["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/frypan/nouval-granite-plus-frypan-18/p/521309", 419, 419], ["kenzz.com", "https://kenzz.com/product/QXFYGYHAWXEG/%D9%86%D9%88%D9%81%D8%A7%D9%84-%D8%B7%D8%A7%D8%B3%D8%A9-%D8%AC%D8%B1%D8%A7%D9%86%D9%8A%D8%AA-%D9%85%D9%82%D8%A7%D8%B3-26-%D8%A3%D8%B3%D9%88%D8%AF", 375, 643], ["elsaher.com", "https://elsaher.com/product/%d8%b7%d8%a7%d8%b3%d8%a9-%d9%85%d9%82%d8%a7%d8%b326-%d8%ac%d8%b1%d8%a7%d9%86%d9%8a%d8%aa", 430, 430]]}, "16": {"lo": 390, "hi": 1300, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/granite-and-metal-kitchen-knife-set-6-pieces-black-silver-2", 399, 699], ["IKEA Egypt", "https://www.ikea.com/eg/ar/p/tigerbarb-3-piece-knife-set-grey-turquoise-00559578/", 1299, 1299], ["alahramcookware.com", "https://alahramcookware.com/shop/alahram-home/knives-chopping-boards/daily-use-sharpe-knives-set-6-pcs-ahram-home/", 394, 512]]}, "17": {"lo": 3300, "hi": 6500, "conf": "weak", "src": [["Raneen", "https://www.raneen.com/ar/kitchen/cookware/pressure-cooker", 1899, 8670], ["Raneen", "https://www.raneen.com/ar/ho1123935bns", 5999, 7885], ["Raneen", "https://www.raneen.com/ar/ho1123936slv", 4999, 6455]]}, "18": {"lo": 3900, "hi": 7500, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/air-fryers/?oos=1", 3999, 8900], ["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4040216", 2700, 2700], ["Raneen", "https://www.raneen.com/ar/philips-hd9270-91-essential-xl-airfryer-4-2-liter-1500-watt-black-1", 3870, 3870]]}, "19": {"lo": 110, "hi": 300, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/generic-grater-multi-use-4-sides-135146275.html", 475, 475], ["Amazon.eg", "https://www.amazon.eg/dp/9178897106", 265, 265], ["Noon Egypt", "https://www.noon.com/egypt-ar/home-and-kitchen/kitchen-and-dining/kitchen-utensils-and-gadgets/graters-peelers-and-slicers/", 104, 140]]}, "20": {"lo": 130, "hi": 280, "conf": "weak", "src": [["El Ghazawy", "https://elghazawy.com/ar/product/38074270298991/Rechargeable+Electric+Garlic+Chopper%2C+Pink%2C+63-4", 135, 135], ["El Ghazawy", "https://elghazawy.com/ar/product/38074270299065/Rechargeable+garlic+chopper%2C+USB+charging+port%2C+100ml+capacity%2C+green%2C+25-2", 195, 195], ["irakstore.com", "https://irakstore.com/products/garlic-master", 199, 275]]}, "21": {"lo": 240, "hi": 650, "conf": "weak", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-veggie-chopper/", 292, 650], ["Noon Egypt", "https://www.noon.com/egypt-ar/home-and-kitchen/kitchen-and-dining/kitchen-utensils-and-gadgets/graters-peelers-and-slicers/", 104, 280], ["2B", "https://2b.com.eg/ar/ultra-food-chopper-450-watt-0-75-liter-black-uch40ke2.html", 230, 879]]}, "22": {"lo": 1900, "hi": 4000, "conf": "weak", "src": [["Raneen", "https://www.raneen.com/ar/appliances/kitchen-appliances/microwaves-ovens/ovens", 1949, 3679], ["El Ghazawy", "https://elghazawy.com/ar/sub-category/electric-ovens", 3099, 3999], ["noursmart.com", "https://noursmart.com/product/30-wo-o4a", 1799, 1799]]}, "23": {"lo": 7900, "hi": 11500, "conf": "weak", "src": [["dubizzle.com.eg", "https://www.dubizzle.com.eg/ad/%D8%B7%D9%82%D9%85-%D8%B3%D9%81%D8%B1%D8%A9-%D8%B5%D9%8A%D9%86%D9%8A-60-%D9%82%D8%B7%D8%B9%D8%A9-ID207173677.html", 3500, 3500], ["El Ghazawy", "https://www.elghazawy.com/ar/search?ct=2078&search=", 7950, 11850], ["El Ghazawy", "https://elghazawy.com/search?category=chinese-set&ct=2078", 5250, 11750]]}, "24": {"lo": 180, "hi": 440, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mixed-drinkware-sets/", 200, 500], ["Raneen", "https://www.raneen.com/ar/ho1117301pnk", 299, 448], ["Raneen", "https://www.raneen.com/ar/glass-tea-cup-set-6-pieces-250-ml-clear-2", 185, 187]]}, "25": {"lo": 650, "hi": 1000, "conf": "weak", "src": [["alahramcookware.com", "https://alahramcookware.com/shop/alahram-home/cutlery-kitchen-tools/stainless-steel-cultery-set-egg-style-stand-24-pcs-silver-ahram-home/", 488, 1258], ["shop.woowegypt.com", "https://shop.woowegypt.com/ar/products/stander-24-piece-stainless-steel-spoon-fork-set", 699, 699], ["homevoguebyshi.com", "https://homevoguebyshi.com/products/%D8%B7%D9%82%D9%85-%D9%85%D8%B9%D8%A7%D9%84%D9%82-%D9%88%D8%B4%D9%88%D9%83-%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D8%B3-%D9%A2%D9%A4-%D9%82%D8%B7%D8%B9%D9%87", 899, 899]]}, "26": {"lo": 420, "hi": 1600, "conf": "weak", "src": [["gebnalak.com", "https://gebnalak.com/products/%D8%B7%D9%82%D9%85-%D9%81%D9%86%D8%A7%D8%AC%D9%8A%D9%86-%D8%A8%D9%88%D8%B1%D8%B3%D9%84%D9%8A%D9%86-%D8%B9%D8%B1%D8%A8%D9%8A-12-%D9%82%D8%B7%D8%B9%D8%A9", 1299, 1299], ["ketchfy.com", "https://ketchfy.com/products/842", 490, 490], ["sahlsouq.com", "https://www.sahlsouq.com/ar/product/%D8%B7%D9%82%D9%85-%D8%B4%D8%A7%D9%8A-%D8%A8%D9%88%D8%B1%D8%B3%D9%84%D9%8A%D9%86-%22%D8%B2%D9%87%D9%88%D8%B1-%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%AA%D9%8A%D9%84%22-12-%D9%82%D8%B7%D8%B9%D8%A9-%D9%85%D8%B9-%D8%AD%D8%A7%D9%85%D9%84-%D9%85%D8%B9%D8%AF%D9%86%D9%8A.-422732510", 1560, 1560]]}, "27": {"lo": 550, "hi": 2500, "conf": "weak", "src": [["gebnalak.com", "https://gebnalak.com/products/%D8%B7%D9%82%D9%85-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%A8%D8%A7%D9%8A%D8%B1%D9%83%D8%B3-3-%D9%82%D8%B7%D8%B9-pasabahce", 599, 599], ["cezma.com", "https://cezma.com/products/store/576109/%D8%B7%D9%82%D9%85-%D8%B5%D9%88%D8%A7%D9%86%D9%89-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%A7%D8%B1%D9%83%D9%88%D8%A8%D9%8A%D8%B1%D9%83%D8%B3", 495, 495], ["akherelankoud.com", "https://akherelankoud.com/products/%D8%B7%D8%A8%D9%82-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D9%85%D9%86-%D8%B2%D8%AC%D8%A7%D8%AC-%D8%A8%D9%8A%D8%B1%D9%83%D8%B3-%D8%B4%D9%81%D8%A7%D9%81-%D9%85%D8%B3%D8%AA%D8%B7%D9%8A%D9%84-%D9%85%D8%B9-%D9%85%D9%82%D8%A8%D8%B6-%D9%88%D8%BA%D8%B7%D8%A7%D8%A1-%D8%B2%D8%AC%D8%A7%D8%AC%D9%8A-%D9%84%D9%88%D9%86-%D8%B4%D9%81%D8%A7%D9%81", 945, 945]]}, "28": {"lo": 220, "hi": 800, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/thermal-flask-500-ml-pink-generic-mpg769946.html", 199, 199], ["Raneen", "https://www.raneen.com/ar/kitchen/drinkware/mugs-thermal-container/thermos", 180, 950], ["Noon Egypt", "https://www.noon.com/egypt-ar/thermos-bottle-set-double-layer-stainless-steel-vacuum-flask-with-3-steel-cups-mulicolor/ZC5BEFF9D8CA2886BE28CZ/p/", 170, 170]]}, "29": {"lo": 490, "hi": 1300, "conf": "ok", "src": [["Amazon.eg", "https://www.amazon.eg/-/en/Cup-and-Saucer-Sets/b?ie=UTF8&node=21864852031", 450, 1278], ["Jumia Egypt", "https://www.jumia.com.eg/ar/generic-3-piece-round-wooden-serving-tray-set-with-gold-handles-durable-and-practical-diva-trays-in-various-sizes-kh-135038831.html", 2350, 2350], ["Jumia Egypt", "https://www.jumia.com.eg/ar/serving-set/?oos=1", 599, 1000]]}, "30": {"lo": 330, "hi": 1400, "conf": "weak", "src": [["Raneen", "https://www.raneen.com/ar/ho1141547sl1", 1400, 1795], ["Raneen", "https://www.raneen.com/ar/ho1144196gld", 499, 682], ["Raneen", "https://www.raneen.com/ar/ho1121586sl2", 200, 337]]}, "31": {"lo": 950, "hi": 14500, "conf": "weak", "src": [["2B", "https://2b.com.eg/ar/home-appliances/kitchen-appliances/coffee-maker.html", 800, 999], ["Noon Egypt", "https://www.noon.com/egypt-ar/home-and-kitchen/kitchen-and-dining/kitchen-utensils-and-gadgets/coffee-maker/", 5799, 6888], ["Jumia Egypt", "https://www.jumia.com.eg/ar/single-serve-brewers/", 850, 15000]]}, "32": {"lo": 260, "hi": 1000, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/slp/%D8%B3%D9%84%D8%A9-%D8%BA%D8%B3%D9%8A%D9%84-%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D8%A9-%D8%A7%D9%84%D8%A7%D9%82%D8%B3%D8%A7%D9%85", 278, 1000], ["Amazon.eg", "https://www.amazon.eg/-/en/Mylindde-Laundry-Foldable-Clothes-Removable/dp/B0CZ3XWL5T", 559, 559], ["IKEA Egypt", "https://www.ikea.com/eg/ar/cat/laundry-baskets-20601/", 109, 1499]]}, "33": {"lo": 700, "hi": 1500, "conf": "ok", "src": [["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY8013020", 749, 1899], ["Jumia Egypt", "https://www.jumia.com.eg/ar/laundry-storage-drying-racks/?oos=1", 450, 1500], ["souqwaffar.com", "https://souqwaffar.com/egy/6/product/%D8%B3%D8%AA%D8%A7%D9%86%D8%AF-laundary-rack-2/", 624, 1249]]}, "34": {"lo": null, "hi": null, "conf": "none", "src": []}, "35": {"lo": 150, "hi": 280, "conf": "weak", "src": [["Noon Egypt", "https://www.noon.com/egypt-ar/home-and-kitchen/storage-and-organisation/trash-and-recycling/trash-cans/category/generic/", 190, 275], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-bathroom-wastebasket/", 158, 300], ["georgeelkhawaga.com", "https://www.georgeelkhawaga.com/shop/%d8%b3%d9%84%d8%a9-%d9%82%d9%85%d8%a7%d9%85%d8%a9-%d8%a8%d9%84%d8%a7%d8%b3%d8%aa%d9%8a%d9%83-%d8%a8%d8%af%d8%a7%d9%84-%d9%85%d8%a7%d8%b1%d8%a8%d9%8a%d9%84%d8%a7-2-%d9%85%d9%86-%d8%a7%d9%84%d8%a3%d9%86", 115, 115]]}, "36": {"lo": 550, "hi": 1600, "conf": "ok", "src": [["Noon Egypt", "https://www.noon.com/egypt-ar/towels-set-plain-4piece-100-egyptian-cotton/ZAE51373FA2FA6F70C0DDZ/p/", 745, 745], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-egyptian-cotton-towel/", 389, 1500], ["Jumia Egypt", "https://www.jumia.com.eg/ar/nileloom-great-nile-collection-towel-set-100-cotton-700-gsm-luxury-microwave-spa-ready-double-stitched-eco-friendly-ultra-soft-80x50-cm-3-pcs-134963156.html", 1100, 1100]]}, "37": {"lo": 290, "hi": 1100, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-plastic-storage-boxes/", 299, 1299], ["IKEA Egypt", "https://www.ikea.com/eg/ar/p/visslaan-box-with-lid-set-of-5-grey-90554538/", 799, 1299], ["IKEA Egypt", "https://www.ikea.com/eg/ar/cat/storage-boxes-baskets-10550/", 259, 1299]]}, "38": {"lo": 16500, "hi": 29000, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/appliances/large-appliances/dish-washers", 14399, 32000], ["El Ghazawy", "https://elghazawy.com/search?ordered=offer_price&search=%D8%BA%D8%B3%D8%A7%D9%84%D8%A9+%D8%A7%D8%B7%D8%A8%D8%A7%D9%82&sort=desc", 13990, 26400], ["amanstores.com", "https://www.amanstores.com/ar/appliances/large-appliances/dishwashers/", 14999, 28611]]}, "39": {"lo": 13000, "hi": 22500, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-front-loading-dryers/", 13499, 22999], ["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY4100700", 10199, 22713], ["Noon Egypt", "https://www.noon.com/egypt-ar/home-and-kitchen/home-appliances-31235/large-appliances/washers-and-dryers/appliances-deals/", 11499, 22800]]}, "40": {"lo": 2100, "hi": 6900, "conf": "weak", "src": [["forbed.net", "https://forbed.net/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%b1%d8%a7%d8%aa%d8%a8-%d9%81%d9%88%d8%b1%d8%a8%d8%af-%d8%b3%d9%88%d8%b3%d8%aa-%d9%85%d8%aa%d8%b5%d9%84%d8%a9/", 4950, 8210], ["elwatannews.com", "https://www.elwatannews.com/news/details/8260077", 3200, 8700], ["bedjanssen.com", "https://bedjanssen.com/", 2000, 2000]]}, "41": {"lo": 600, "hi": 900, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/tx1124893mc8", 729, 898], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-cotton-bed-sheet-sets/", 600, 888], ["Amazon.eg", "https://www.amazon.eg/-/en/dp/B0FHDJK194/ref=twister_B0F934M6FP?_encoding=UTF8&psc=1", 629, 699]]}, "42": {"lo": 650, "hi": 750, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/tx1092869ofw", 749, 749], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-bed-sheet-sets/", 650, 699], ["Jumia Egypt", "https://www.jumia.com.eg/ar/generic-cotton-sheet-set-3-pieces-for-bed-120-54629227.html", 650, 650]]}, "43": {"lo": 340, "hi": 1250, "conf": "ok", "src": [["Raneen", "https://www.raneen.com/ar/textile/pillows-cushions/pillows/bedbed", 175, 618], ["Raneen", "https://www.raneen.com/ar/textile/pillows-cushions/pillows/mehalla", 229, 413], ["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-bed-cushion/", 180, 450]]}, "44": {"lo": 550, "hi": 2700, "conf": "ok", "src": [["Noon Egypt", "https://www.noon.com/egypt-ar/home-and-kitchen/bedding-16171/comforters-and-sets/duvets-down-comforters/", 1600, 3400], ["Raneen", "https://www.raneen.com/ar/textile/blanket", 390, 3400], ["Raneen", "https://www.raneen.com/ar/textile/quilt/forbed", 869, 3650]]}, "45": {"lo": 550, "hi": 2500, "conf": "weak", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/mlp-blackout-curtains/", 520, 1719], ["Carrefour Egypt", "https://www.carrefouregypt.com/mafegy/ar/c/NFEGY8100600", 629, 629], ["IKEA Egypt", "https://www.ikea.com/eg/ar/cat/block-out-blinds-700222/", 599, 4199]]}, "46": {"lo": 550, "hi": 2400, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/rugs-carpet/", 300, 2805], ["Raneen", "https://www.raneen.com/ar/textile/rugs/carpets", 599, 3610], ["Raneen", "https://www.raneen.com/ar/textile/rugs", 299, 2666]]}, "47": {"lo": 190, "hi": 480, "conf": "weak", "src": [["Raneen", "https://www.raneen.com/ar/tx1098437wi1", 369, 463], ["Raneen", "https://www.raneen.com/ar/textile/tablecloth", 110, 518], ["Raneen", "https://www.raneen.com/ar/ad-set-100-45-10", 290, 450]]}, "48": {"lo": 200, "hi": 700, "conf": "weak", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/picture-frame/generic/", 400, 400], ["dubizzle.com.eg", "https://www.dubizzle.com.eg/ad/%D8%A8%D8%B1%D9%88%D8%A7%D8%B2-%D8%AD%D8%A7%D8%A6%D8%B7-ID203862163.html", 400, 400], ["dubizzle.com.eg", "https://www.dubizzle.com.eg/ad/%D8%A8%D8%B1%D8%A7%D9%88%D9%8A%D8%B2-ID207226520.html", 700, 700]]}, "49": {"lo": 750, "hi": 2300, "conf": "weak", "src": [["Raneen", "https://www.raneen.com/ar/furniture/lighting-home-decor/lighting/ceiling-lamps", 513, 3200], ["Raneen", "https://www.raneen.com/ar/c270gld", 639, 1013], ["Raneen", "https://www.raneen.com/ar/amb162", 799, 1270]]}, "50": {"lo": 320, "hi": 950, "conf": "ok", "src": [["Jumia Egypt", "https://www.jumia.com.eg/ar/nagafa-shop-crystal-gold-lamp-with-elegant-metal-frame-and-base-touch-usb-charging-3-lighting-levels-130365097.html", 750, 750], ["Jumia Egypt", "https://www.jumia.com.eg/ar/generic-touch-control-crystal-table-desk-light-3-way-dimmable-usb-rechargeable-diamond-lamp-exquisite-night-stand-beside-light-for-bedroom-living-room-decorative-134567941.html", 650, 650], ["Noon Egypt", "https://www.noon.com/egypt-ar/natural-rock-salt-lamp/Z190A676C4B0EE6ED2D87Z/p/", 620, 620]]}};
+var CHECKED="4 ديسمبر 2026";
+var CONF={ok:"مصدر كويس",weak:"مصدر ضعيف، يحتاج مراجعة",none:"مفيش قايمة موثوقة"};
+var ITEMS=[],K="jahaz_v2";
+var k0=0;
+SECS.forEach(function(s,si){s[1].forEach(function(r,i){k0++;var p=r.split("|");var bt=p[4];if(bt.indexOf('الأفضل')!=0)bt='الأفضل '+p[6].split(';')[0]+'. '+bt;
+ var pr=PR[k0]||{};
+ ITEMS.push({id:si+"_"+i,n0:k0,sec:si,n:p[0],lo:pr.lo==null?null:pr.lo,hi:pr.hi==null?null:pr.hi,conf:pr.conf||"none",src:pr.src||[],lv:+p[3],best:bt,skip:p[5],types:p[6].split(";"),who:WHO0[k0-1]||"A"})})});
+var S={lv:1,on:{},sec:{},who:{},ex:0};
+try{var x=JSON.parse(localStorage.getItem(K));if(x)S=x}catch(e){}
+if(!S.on)S.on={};if(!S.sec)S.sec={};if(!S.who)S.who={};
+if(!localStorage.getItem(K))applyLv(S.lv||1);
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function applyLv(l){S.lv=l;S.on={};ITEMS.forEach(function(it){if(it.lv<=l)S.on[it.id]=1});save()}
+function who(it){return S.who[it.id]||it.who}
+function f(n){return n.toLocaleString("en-US")}
+function $(i){return document.getElementById(i)}
+function rng(it){return it.lo==null?'سعر غير متاح':f(it.lo)+' – '+f(it.hi)}
+var openId={},Q="";
+var CK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+function render(){
+ $("pills").innerHTML=LV.map(function(t,i){return '<button class="pill'+(S.lv==i+1?' on':'')+'" data-l="'+(i+1)+'">'+t+'</button>'}).join("");
+ $("ex").className="ex"+(S.ex?" on":"");
+ var h="",q=Q.trim();
+ SECS.forEach(function(s,si){
+  var its=ITEMS.filter(function(it){return it.sec==si&&(!q||(it.n+" "+it.types.join(" ")+" "+it.skip).indexOf(q)>-1)});
+  if(!its.length)return;
+  var all=ITEMS.filter(function(it){return it.sec==si}),d=all.filter(function(it){return S.on[it.id]}).length;
+  var col=S.sec[si]&&!q;
+  h+='<div class="card"><div class="sec-h" data-s="'+si+'"><h2>'+s[0]+'</h2><span class="cnt">'+d+' من '+all.length+'</span></div>';
+  if(!col)its.forEach(function(it){
+   var w=who(it);
+   h+='<div class="item'+(openId[it.id]?' open':'')+'"><div class="row" data-d="'+it.id+'"><button class="cb'+(S.on[it.id]?' on':'')+'" data-c="'+it.id+'" aria-label="تحديد">'+CK+'</button><div class="nm">'+it.n+'<small><span class="w w'+w+'">'+WL[w]+'</span>'+(it.skip?' · ينفع تستغني عنها':'')+(it.conf!='ok'?' · <span class="cf">'+(it.conf=='none'?'بدون سعر':'سعر يحتاج مراجعة')+'</span>':'')+'</small></div><div class="pr">'+rng(it)+'</div><button class="chev" data-e="'+it.id+'" aria-label="الأنواع">▾</button></div>'+
+   '<div class="more"><div class="best">أفضل نوع: '+it.best.replace(/^الأفضل\s*/,'')+'</div><ol>'+it.types.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ol>'+(it.skip?'<div class="skip">ينفع تستغني عنها بـ '+it.skip+'</div>':'')+'</div></div>';
+  });
+  h+='</div>';
+ });
+ if(!h)h='<div class="empty">مفيش نتيجة للبحث ده</div>';
+ $("list").innerHTML=h;
+ var lo=0,hi=0,n=0,np=0,gone=0;ITEMS.forEach(function(it){if(S.on[it.id]){if(S.ex&&who(it)=="G"){gone++;return}n++;if(it.lo==null){np++;return}lo+=it.lo;hi+=it.hi}});
+ $("tot").innerHTML="<bdi dir=ltr>"+f(lo)+' – '+f(hi)+"</bdi><span>ج.م</span>";
+ $("tl").textContent=S.ex?"نصيبك التقديري (من غير بنود العريس)":"الإجمالي التقديري";
+ $("cnt").innerHTML=n+' بند'+(np?'<br><span class="np">'+np+' من غير سعر</span>':'');
+}
+function tog(id){if(S.on[id])delete S.on[id];else S.on[id]=1;save();render();if($("ov").classList.contains("show"))sheet(id)}
+function dt(s){return s}
+function sheet(id){
+ var it=ITEMS.filter(function(x){return x.id==id})[0],on=S.on[id],w=who(it);
+ var srcs=it.src.length?it.src.map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a><span class="sr" dir="ltr">'+f(s[2])+(s[3]!=s[2]?' – '+f(s[3]):'')+'</span></li>'}).join(""):'';
+ var note=it.conf=="none"?'مفيش قايمة موثوقة لده، فمعملناش له سعر وبيطلع في الإجمالي كـ "من غير سعر". راجعيه بنفسك من المتاجر.':it.conf=="weak"?'المصادر هنا قليلة أو مش متاجر كبيرة أو الأنواع مختلطة، فالرنج يحتاج مراجعة قبل ما تعتمدي عليه.':'';
+ $("sheet").innerHTML='<div class="grab"></div><h3>'+it.n+'</h3><div class="p">'+(it.lo==null?'سعر غير متاح':'<bdi dir="ltr">'+f(it.lo)+' – '+f(it.hi)+'</bdi> ج.م')+'</div><div class="tag">'+SECS[it.sec][0]+' · '+LV[it.lv-1]+'</div>'+
+ '<div class="box bestb"><h4>أفضل نوع</h4><p>'+it.best.replace(/^الأفضل\s*/,'')+'</p></div>'+
+ '<div class="box"><h4>الأنواع من الأفضل للأقل</h4><ol class="rk">'+it.types.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ol></div>'+
+ (it.skip?'<div class="box skipb"><h4>ينفع تستغني عنها بـ</h4><p>'+it.skip+'</p></div>':'')+
+ '<div class="box"><h4>مين بيجيبه</h4><div class="seg">'+["B","G","A"].map(function(k){return '<button class="'+(w==k?'on':'')+'" data-w="'+k+'" data-i="'+id+'">'+WL[k]+'</button>'}).join("")+'</div><p class="mt">الافتراضي حسب العرف، وبتغيريه حسب اتفاقك.</p></div>'+
+ '<div class="box"><h4>مصدر السعر</h4>'+(srcs?'<ul class="srcs">'+srcs+'</ul>':'')+'<p class="mt"><b>'+CONF[it.conf]+'</b>'+(it.lo==null?'':' · تم الفحص '+CHECKED+'. الرنج من قوائم المتاجر دي (الأرقام جنب كل متجر هي أقل وأعلى سعر ظهر فيه).')+'</p>'+(note?'<p class="mt warn">'+note+'</p>':'')+'</div>'+
+ '<div class="acts"><button class="main" data-t="'+id+'">'+(on?'شيليها من القايمة':'ضيفيها للقايمة')+'</button><button class="sec" data-x="1">إغلاق</button></div>';
+ $("ov").classList.add("show");
+}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2000)}
+function share(){
+ var lo=0,hi=0,L=["قايمة "+APP_NAME,"تم فحص الأسعار يوم "+CHECKED+" من متاجر مصرية، وهي تقديرية",""];
+ SECS.forEach(function(s,si){var a=ITEMS.filter(function(it){return it.sec==si&&S.on[it.id]&&!(S.ex&&who(it)=="G")});if(!a.length)return;L.push("【"+s[0]+"】");a.forEach(function(it){if(it.lo!=null){lo+=it.lo;hi+=it.hi}L.push("✓ "+it.n+" ("+WL[who(it)]+"): "+(it.lo==null?"بدون سعر":f(it.lo)+" – "+f(it.hi)+" ج.م"))});L.push("")});
+ L.push((S.ex?"نصيبي التقديري: ":"الإجمالي التقديري: ")+f(lo)+" – "+f(hi)+" ج.م");
+ var txt=L.join("\n");
+ if(navigator.share){navigator.share({text:txt}).catch(function(){})}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("تم نسخ القايمة")},fb)}else fb();
+ function fb(){var a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("تم نسخ القايمة")}catch(e){}a.remove()}
+}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-l],[data-c],[data-e],[data-d],[data-s],[data-t],[data-x],[data-w],#ex");
+ if(e.target.id=="ov"){$("ov").classList.remove("show");return}
+ if(!t)return;var d=t.dataset;
+ if(t.id=="ex"){S.ex=S.ex?0:1;save();render();return}
+ if(d.w){S.who[d.i]=d.w;save();render();sheet(d.i)}
+ else if(d.l){applyLv(+d.l);render()}
+ else if(d.c)tog(d.c);
+ else if(d.e){openId[d.e]=!openId[d.e];render()}
+ else if(d.t)tog(d.t);
+ else if(d.x)$("ov").classList.remove("show");
+ else if(d.s){S.sec[d.s]=!S.sec[d.s];save();render()}
+ else if(d.d)sheet(d.d);
+});
+$("q").addEventListener("input",function(e){Q=e.target.value;render()});
+$("share").addEventListener("click",share);
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script></body></html>
